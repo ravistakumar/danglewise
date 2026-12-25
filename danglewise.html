@@ -300,9 +300,9 @@ function lengths(kids, a) {
   for (const order of orders(kids.map((_, i) => i))) { const t = []; let ok = true; for (const [n, i] of order.entries()) { let v = least[i]; while (v < 120 && order.slice(0, n).some((j) => bump(i, v, j, t[j]))) v += 0.5; if (v >= 120) { ok = false; break; } t[i] = v; } if (!ok) continue; const cost = Math.max(...kids.map((k, i) => t[i] - k.y + k.node.deep)) + t.reduce((p, q) => p + q, 0) * 0.01; if (!best || cost < best.cost) best = { t, cost }; }
   kids.forEach((k, i) => { k.thread = Math.round((best ? best.t[i] : least[i]) * 2) / 2; k.bumps = !best; });
 }
-function hangUp(recipe) {
-  const figures = new Map(recipe.figures.map((f) => [f.name, figure(f)])), root = build(recipe.mobile, figures, { figure: 0, arm: 0 }, 0), nodes = []; (function walk(n) { nodes.push(n); n.kids?.forEach((k) => walk(k.node)); })(root);
-  return { root, nodes, arms: nodes.filter((n) => n.kind === "arm"), hung: nodes.filter((n) => n.kind === "figure"), tall: root.deep, wide: 2 * Math.max(...root.rings.map((r) => r.r)), grams: root.total * 2 * 0.02 };
+function hangUp(recipe, figures = new Map(recipe.figures.map((f) => [f.name, figure(f)]))) {
+  const root = build(recipe.mobile, figures, { figure: 0, arm: 0 }, 0), nodes = []; (function walk(n) { nodes.push(n); n.kids?.forEach((k) => walk(k.node)); })(root);
+  return { root, figures, nodes, arms: nodes.filter((n) => n.kind === "arm"), hung: nodes.filter((n) => n.kind === "figure"), tall: root.deep, wide: 2 * Math.max(...root.rings.map((r) => r.r)), grams: root.total * 2 * 0.02 };
 }
 
 return { arm, hangUp };
@@ -311,6 +311,15 @@ return { arm, hangUp };
 const m5 = await (async () => {
 // Says whether a mobile will hang level, and what to change if it won't.
 const { hangUp } = m4;
+// Finds arm lengths that would work, so that the advice is something the AI can follow.
+const armsOf = (m, out = []) => { out.push(m); m.hang.forEach((h) => typeof h.what === "object" && armsOf(h.what, out)); return out; };
+function room(recipe, figures, i) {
+  const fits = (change) => { const r = { ...recipe, mobile: structuredClone(recipe.mobile) }, all = armsOf(r.mobile); change(all[i], armsOf(all[i]).slice(1)); return !hangUp(r, figures).arms[i].kids.some((k) => k.bumps) && all; };
+  const long = armsOf(recipe.mobile)[i].arm;
+  for (let n = long + 1; n <= 24; n++) if (fits((a) => { a.arm = n; })) return `Make that arm ${n} cm long, or hang fewer things on it.`;
+  for (let f = 0.9; f > 0.4; f -= 0.1) { let to; if (fits((a, below) => { a.arm = 24; for (const b of below) b.arm = Math.max(7, Math.round(b.arm * f)); to = a.hang.filter((h) => typeof h.what === "object").map((h) => h.what.arm); }) && to.length) return `${long === 24 ? "That arm is as long as it can be, so make" : "Make that arm 24 cm long and"} the arms that hang from it shorter (${to.join(" and ")} cm, and any arms below those shorter too), or hang fewer things on it.`; }
+  return "Hang fewer things on it, or make the figures there smaller.";
+}
 function judge(recipe, hung = hangUp(recipe)) {
   const problems = [], name = (n) => (n.kind === "figure" ? `"${n.figure.name}"` : `the arm with ${n.kids.map((k) => (k.node.kind === "figure" ? `"${k.node.figure.name}"` : "another arm")).join(" and ")}`), seen = new Set();
   for (const n of hung.hung) { const f = n.figure; if (seen.has(f.name)) continue; seen.add(f.name);
@@ -320,7 +329,7 @@ function judge(recipe, hung = hangUp(recipe)) {
   }
   for (const a of hung.arms) { const ends = a.kids.map((k) => k.x), left = a.x - Math.min(...ends), right = Math.max(...ends) - a.x;
     if (Math.min(left, right) < 1.2) { const heavy = a.kids.find((k) => k.x === (left < right ? Math.min(...ends) : Math.max(...ends))).node; problems.push(`${name(heavy)[0].toUpperCase()}${name(heavy).slice(1)} is so heavy that its arm would have to be tied right above it. Make the other side heavier or the arm longer.`); }
-    if (a.kids.some((k) => k.bumps)) problems.push(`Things on ${name(a)} would bump into each other. Make that arm longer or hang fewer things on it.`);
+    if (a.kids.some((k) => k.bumps)) problems.push(`Things on ${name(a)} would bump into each other when they turn. ${room(recipe, hung.figures, hung.arms.indexOf(a))}`);
   }
   if (hung.tall > 150) problems.push(`The mobile would be ${Math.round(hung.tall)} cm tall. Use fewer arms below each other, or make the arms at the bottom shorter.`);
   const weak = Math.min(...hung.arms.map((a) => a.steady));

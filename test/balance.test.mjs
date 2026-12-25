@@ -51,3 +51,9 @@ test("problems are explained", () => {
   assert.match(ask([ball("a", 5, { shape: "box", size: [1, 1], at: [8, 0], color: "#e4572e" }), ball("b", 5)], { arm: 14, hang: ["a", "b"] }), /"a" falls into 2 pieces/);
   assert.match(ask([{ name: "hook", size: 8, parts: [{ shape: "box", size: [1, 8], at: [0, 0], color: "#e4572e" }, { shape: "box", size: [7, 1], at: [3.5, -3.5], color: "#e4572e" }] }, ball("b", 5)], { arm: 14, hang: ["b", "hook"] }), /"hook" would tip over/);
 });
+test("a crowded arm gets advice that works", () => {
+  const fig = (name, size) => ({ name, size, parts: [{ shape: "oval", size: [5, 5], at: [0, 0], color: "#e4572e" }] });
+  const crowd = (a, b, c) => parseRecipe({ figures: [fig("big", 12), fig("small", 7)], mobile: { arm: a, hang: ["big", { arm: b, hang: ["small", "small"] }, { arm: c, hang: ["small", "small"] }] } });
+  const said = judge(crowd(24, 20, 20)).problems.find((p) => /bump/.test(p)), to = said.match(/shorter \((\d+) and (\d+) cm/);
+  assert.match(said, /as long as it can be/); assert.ok(!judge(crowd(24, +to[1], +to[2])).problems.some((p) => /bump/.test(p)));
+});

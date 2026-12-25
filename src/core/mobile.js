@@ -37,7 +37,7 @@ function lengths(kids, a) {
   for (const order of orders(kids.map((_, i) => i))) { const t = []; let ok = true; for (const [n, i] of order.entries()) { let v = least[i]; while (v < 120 && order.slice(0, n).some((j) => bump(i, v, j, t[j]))) v += 0.5; if (v >= 120) { ok = false; break; } t[i] = v; } if (!ok) continue; const cost = Math.max(...kids.map((k, i) => t[i] - k.y + k.node.deep)) + t.reduce((p, q) => p + q, 0) * 0.01; if (!best || cost < best.cost) best = { t, cost }; }
   kids.forEach((k, i) => { k.thread = Math.round((best ? best.t[i] : least[i]) * 2) / 2; k.bumps = !best; });
 }
-export function hangUp(recipe) {
-  const figures = new Map(recipe.figures.map((f) => [f.name, figure(f)])), root = build(recipe.mobile, figures, { figure: 0, arm: 0 }, 0), nodes = []; (function walk(n) { nodes.push(n); n.kids?.forEach((k) => walk(k.node)); })(root);
-  return { root, nodes, arms: nodes.filter((n) => n.kind === "arm"), hung: nodes.filter((n) => n.kind === "figure"), tall: root.deep, wide: 2 * Math.max(...root.rings.map((r) => r.r)), grams: root.total * 2 * 0.02 };
+export function hangUp(recipe, figures = new Map(recipe.figures.map((f) => [f.name, figure(f)]))) {
+  const root = build(recipe.mobile, figures, { figure: 0, arm: 0 }, 0), nodes = []; (function walk(n) { nodes.push(n); n.kids?.forEach((k) => walk(k.node)); })(root);
+  return { root, figures, nodes, arms: nodes.filter((n) => n.kind === "arm"), hung: nodes.filter((n) => n.kind === "figure"), tall: root.deep, wide: 2 * Math.max(...root.rings.map((r) => r.r)), grams: root.total * 2 * 0.02 };
 }
