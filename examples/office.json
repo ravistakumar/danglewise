@@ -1,0 +1,251 @@
+{
+ "name": "The office, in orbit",
+ "line": "Everything here revolves around the coffee.",
+ "background": "#23395b",
+ "figures": [
+  {
+   "name": "coffee",
+   "size": 10,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [3.4, 3.4],
+     "at": [2.9, -0.4],
+     "color": "#f1faee"
+    },
+    {
+     "shape": "oval",
+     "size": [1.8, 1.9],
+     "at": [3, -0.4],
+     "color": "#23395b"
+    },
+    {
+     "shape": "box",
+     "size": [6, 6.4],
+     "at": [0, -0.6],
+     "color": "#f1faee"
+    },
+    {
+     "shape": "oval",
+     "size": [6, 1.7],
+     "at": [0, 2.5],
+     "color": "#f1faee"
+    },
+    {
+     "shape": "oval",
+     "size": [5, 1.1],
+     "at": [0, 2.5],
+     "color": "#5b3a29"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-0.8, 3.2],
+      [-1.2, 4],
+      [-0.6, 4.7],
+      [-1, 5.5]
+     ],
+     "thick": 0.5,
+     "color": "#a8dadc"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [0.8, 3.2],
+      [0.4, 4],
+      [1, 4.7],
+      [0.6, 5.5]
+     ],
+     "thick": 0.5,
+     "color": "#a8dadc"
+    },
+    {
+     "shape": "oval",
+     "size": [0.6, 0.72],
+     "at": [-1, 0.2],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "oval",
+     "size": [0.6, 0.72],
+     "at": [1, 0.2],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-0.72, -0.9],
+      [-0.24, -1.32],
+      [0.24, -1.32],
+      [0.72, -0.9]
+     ],
+     "thick": 0.216,
+     "color": "#241f2b"
+    }
+   ]
+  },
+  {
+   "name": "laptop",
+   "size": 9,
+   "parts": [
+    {
+     "shape": "polygon",
+     "points": [
+      [-4.4, -2.6],
+      [4.4, -2.6],
+      [3.4, -1.2],
+      [-3.4, -1.2]
+     ],
+     "color": "#adb5bd"
+    },
+    {
+     "shape": "box",
+     "size": [7, 5],
+     "at": [0, 1.2],
+     "color": "#495057"
+    },
+    {
+     "shape": "box",
+     "size": [6.2, 4.2],
+     "at": [0, 1.2],
+     "color": "#80ed99"
+    },
+    {
+     "shape": "text",
+     "size": [4, 1.6],
+     "at": [0, 1.2],
+     "color": "#1b4332",
+     "text": "HELP"
+    }
+   ]
+  },
+  {
+   "name": "stapler",
+   "size": 6,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [6, 1.1],
+     "at": [0, -1.4],
+     "color": "#6c757d"
+    },
+    {
+     "shape": "half",
+     "size": [6, 2.4],
+     "at": [0.1, 0.1],
+     "color": "#e63946"
+    },
+    {
+     "shape": "box",
+     "size": [1.4, 1.8],
+     "at": [2.2, -0.7],
+     "color": "#e63946"
+    },
+    {
+     "shape": "oval",
+     "size": [0.4, 0.5],
+     "at": [-1.4, 0.3],
+     "color": "#fff"
+    }
+   ]
+  },
+  {
+   "name": "note",
+   "size": 4.5,
+   "parts": [
+    {
+     "shape": "box",
+     "size": [4, 4],
+     "at": [0, 0],
+     "color": "#ffe066"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-1.2, 0.8],
+      [1.2, 0.8]
+     ],
+     "thick": 0.25,
+     "color": "#b08900"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-1.2, 0],
+      [1.2, 0]
+     ],
+     "thick": 0.25,
+     "color": "#b08900"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-1.2, -0.8],
+      [0.3, -0.8]
+     ],
+     "thick": 0.25,
+     "color": "#b08900"
+    }
+   ]
+  },
+  {
+   "name": "plant",
+   "size": 8,
+   "parts": [
+    {
+     "shape": "polygon",
+     "points": [
+      [-1.6, -1],
+      [1.6, -1],
+      [1.2, -3.6],
+      [-1.2, -3.6]
+     ],
+     "color": "#e07a5f"
+    },
+    {
+     "shape": "drop",
+     "size": [2.4, 4.4],
+     "at": [0, 1.4],
+     "color": "#52b788"
+    },
+    {
+     "shape": "drop",
+     "size": [2.2, 4],
+     "at": [-1.6, 0.6],
+     "color": "#40916c",
+     "turn": -38
+    },
+    {
+     "shape": "drop",
+     "size": [2.2, 4],
+     "at": [1.6, 0.6],
+     "color": "#40916c",
+     "turn": 38
+    }
+   ]
+  }
+ ],
+ "mobile": {
+  "arm": 24,
+  "color": "#f1c453",
+  "hang": [
+   "laptop",
+   {
+    "arm": 17,
+    "color": "#f1c453",
+    "hang": [
+     {
+      "arm": 9,
+      "color": "#f1c453",
+      "hang": [
+       "note",
+       "stapler"
+      ]
+     },
+     "coffee",
+     "plant"
+    ]
+   }
+  ]
+ }
+}

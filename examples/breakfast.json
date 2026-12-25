@@ -1,0 +1,25 @@
+{
+  "name": "Breakfast in space",
+  "line": "The toast has left the plate.",
+  "background": "#2a2359",
+  "figures": [
+    { "name": "egg", "size": 9, "parts": [
+      { "shape": "oval", "size": [9, 7], "at": [0, 0], "color": "#ffffff" },
+      { "shape": "oval", "size": [4, 3.2], "at": [2.6, 1.6], "color": "#ffffff" },
+      { "shape": "oval", "size": [3.8, 3.8], "at": [-0.4, 0.2], "color": "#ffb703" },
+      { "shape": "oval", "size": [0.5, 0.7], "at": [-1.1, 0.5], "color": "#1f1a24" },
+      { "shape": "oval", "size": [0.5, 0.7], "at": [0.4, 0.5], "color": "#1f1a24" },
+      { "shape": "line", "points": [[-0.9, -0.5], [-0.4, -0.8], [0.2, -0.5]], "thick": 0.2, "color": "#1f1a24" } ] },
+    { "name": "toast", "size": 7, "parts": [
+      { "shape": "box", "size": [6, 5], "at": [0, -0.6], "color": "#b5651d" },
+      { "shape": "oval", "size": [7, 3], "at": [0, 1.8], "color": "#b5651d" },
+      { "shape": "box", "size": [4.8, 4], "at": [0, -0.6], "color": "#f2c078" },
+      { "shape": "oval", "size": [5.6, 2], "at": [0, 1.6], "color": "#f2c078" },
+      { "shape": "heart", "size": [2, 1.8], "at": [0, 0], "color": "#e63946" } ] },
+    { "name": "planet", "size": 8, "parts": [
+      { "shape": "oval", "size": [11, 2.6], "at": [0, 0], "turn": -18, "color": "#f4a6c0" },
+      { "shape": "oval", "size": [6, 6], "at": [0, 0], "color": "#3ddbd9" },
+      { "shape": "oval", "size": [1.4, 1], "at": [-1.2, 1.2], "color": "#22a6b3" } ] }
+  ],
+  "mobile": { "arm": 20, "color": "#ffd6a5", "hang": [ "egg", { "arm": 13, "color": "#ffd6a5", "hang": ["toast", "planet"] } ] }
+}

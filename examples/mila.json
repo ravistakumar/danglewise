@@ -1,0 +1,281 @@
+{
+ "name": "Good morning, Mila",
+ "line": "Change the letters and it says someone else.",
+ "background": "#bfe3f2",
+ "figures": [
+  {
+   "name": "cloud",
+   "size": 12,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [6, 4.6],
+     "at": [0, 0.6],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "oval",
+     "size": [4.4, 3.4],
+     "at": [-3, -0.4],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "oval",
+     "size": [4.4, 3.4],
+     "at": [3, -0.4],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "box",
+     "size": [5.6, 1.8],
+     "at": [0, -1.2],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "oval",
+     "size": [0.55, 0.66],
+     "at": [-1.1, 0],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "oval",
+     "size": [0.55, 0.66],
+     "at": [1.1, 0],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-0.6, -0.7],
+      [-0.2, -1.0499999999999998],
+      [0.2, -1.0499999999999998],
+      [0.6, -0.7]
+     ],
+     "thick": 0.18,
+     "color": "#241f2b"
+    },
+    {
+     "shape": "oval",
+     "size": [0.9, 0.5],
+     "at": [-2.1, -0.6],
+     "color": "#ffb3c1"
+    },
+    {
+     "shape": "oval",
+     "size": [0.9, 0.5],
+     "at": [2.1, -0.6],
+     "color": "#ffb3c1"
+    }
+   ]
+  },
+  {
+   "name": "sun",
+   "size": 9,
+   "parts": [
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [0, 3.6],
+     "color": "#ff9f1c"
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [2.55, 2.55],
+     "color": "#ff9f1c",
+     "turn": 45
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [3.6, 0],
+     "color": "#ff9f1c",
+     "turn": 90
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [2.55, -2.55],
+     "color": "#ff9f1c",
+     "turn": 135
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [0, -3.6],
+     "color": "#ff9f1c",
+     "turn": 180
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [-2.55, -2.55],
+     "color": "#ff9f1c",
+     "turn": 225
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [-3.6, 0],
+     "color": "#ff9f1c",
+     "turn": 270
+    },
+    {
+     "shape": "triangle",
+     "size": [2, 2.4],
+     "at": [-2.55, 2.55],
+     "color": "#ff9f1c",
+     "turn": 315
+    },
+    {
+     "shape": "oval",
+     "size": [6.4, 6.4],
+     "at": [0, 0],
+     "color": "#ffbf3c"
+    },
+    {
+     "shape": "oval",
+     "size": [0.6, 0.72],
+     "at": [-1.1, 0.4],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "oval",
+     "size": [0.6, 0.72],
+     "at": [1.1, 0.4],
+     "color": "#241f2b"
+    },
+    {
+     "shape": "line",
+     "points": [
+      [-0.72, -0.6],
+      [-0.24, -1.02],
+      [0.24, -1.02],
+      [0.72, -0.6]
+     ],
+     "thick": 0.216,
+     "color": "#241f2b"
+    }
+   ]
+  },
+  {
+   "name": "m",
+   "size": 6.4,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [7, 7],
+     "at": [0, 0],
+     "color": "#ef476f"
+    },
+    {
+     "shape": "text",
+     "size": [2.9, 3.8],
+     "at": [0, 0],
+     "color": "#ffffff",
+     "text": "M"
+    }
+   ]
+  },
+  {
+   "name": "i",
+   "size": 6.4,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [7, 7],
+     "at": [0, 0],
+     "color": "#f78c3b"
+    },
+    {
+     "shape": "text",
+     "size": [2.9, 3.8],
+     "at": [0, 0],
+     "color": "#ffffff",
+     "text": "I"
+    }
+   ]
+  },
+  {
+   "name": "l",
+   "size": 6.4,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [7, 7],
+     "at": [0, 0],
+     "color": "#06a77d"
+    },
+    {
+     "shape": "text",
+     "size": [2.9, 3.8],
+     "at": [0, 0],
+     "color": "#ffffff",
+     "text": "L"
+    }
+   ]
+  },
+  {
+   "name": "a",
+   "size": 6.4,
+   "parts": [
+    {
+     "shape": "oval",
+     "size": [7, 7],
+     "at": [0, 0],
+     "color": "#3a6ea5"
+    },
+    {
+     "shape": "text",
+     "size": [2.9, 3.8],
+     "at": [0, 0],
+     "color": "#ffffff",
+     "text": "A"
+    }
+   ]
+  },
+  {
+   "name": "drop",
+   "size": 4,
+   "parts": [
+    {
+     "shape": "drop",
+     "size": [2.6, 4],
+     "at": [0, 0],
+     "color": "#4cb5e8"
+    }
+   ]
+  }
+ ],
+ "mobile": {
+  "arm": 24,
+  "color": "#ffffff",
+  "hang": [
+   {
+    "arm": 17,
+    "color": "#ffffff",
+    "hang": [
+     "sun",
+     {
+      "arm": 9,
+      "color": "#ffffff",
+      "hang": [
+       "cloud",
+       "drop"
+      ]
+     }
+    ]
+   },
+   {
+    "arm": 23,
+    "color": "#ffffff",
+    "hang": [
+     "m",
+     "i",
+     "l",
+     "a"
+    ]
+   }
+  ]
+ }
+}

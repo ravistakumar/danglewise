@@ -1,0 +1,29 @@
+{
+  "name": "The whale who looked up",
+  "line": "Everyone else at sea was busy.",
+  "background": "#16325c",
+  "figures": [
+    { "name": "whale", "size": 13, "parts": [
+      { "shape": "half", "size": [9, 5], "at": [0, 0.5], "color": "#4f86c6" },
+      { "shape": "oval", "size": [9, 4.4], "at": [0, -1.6], "color": "#4f86c6" },
+      { "shape": "half", "size": [7, 2], "at": [-0.6, -2.7], "turn": 180, "color": "#dcecf7" },
+      { "shape": "polygon", "points": [[3.4, -2.2], [6, 0.8], [4.9, 2.6], [6.2, 2.2], [7.8, 3], [7, 1], [5, -2.6]], "color": "#4f86c6" },
+      { "shape": "oval", "size": [0.7, 0.9], "at": [-2.8, -0.2], "color": "#16253d" },
+      { "shape": "oval", "size": [0.25, 0.3], "at": [-2.9, 0], "color": "#ffffff" },
+      { "shape": "line", "points": [[-4, -1.5], [-3.2, -1.9], [-2.3, -1.6]], "thick": 0.18, "color": "#16253d" },
+      { "shape": "drop", "size": [2, 1.4], "at": [0.6, -2], "turn": 120, "color": "#3b6ea8" } ] },
+    { "name": "moon", "size": 8, "parts": [
+      { "shape": "moon", "size": [4.6, 8], "at": [0, 0], "color": "#ffd166" },
+      { "shape": "oval", "size": [0.5, 0.5], "at": [-0.9, 0.8], "color": "#7a5a12" } ] },
+    { "name": "big star", "size": 6, "parts": [ { "shape": "star", "size": [6, 6], "at": [0, 0], "color": "#ffe08a" } ] },
+    { "name": "small star", "size": 4, "parts": [ { "shape": "star", "size": [4, 4], "at": [0, 0], "color": "#fff3c4" } ] },
+    { "name": "boat", "size": 7, "parts": [
+      { "shape": "polygon", "points": [[-3, 0], [3, 0], [2, -1.7], [-2, -1.7]], "color": "#e4572e" },
+      { "shape": "line", "points": [[0, 0], [0, 4]], "thick": 0.3, "color": "#7a4b2a" },
+      { "shape": "polygon", "points": [[0.1, 3.9], [2.5, 0.5], [0.1, 0.5]], "color": "#ffffff" },
+      { "shape": "polygon", "points": [[-0.1, 3.4], [-1.9, 0.5], [-0.1, 0.5]], "color": "#f6c0a8" } ] }
+  ],
+  "mobile": { "arm": 24, "color": "#f4f1de", "hang": [
+    { "arm": 15, "color": "#f4f1de", "hang": ["moon", { "arm": 9, "color": "#f4f1de", "hang": ["big star", "small star"] }] },
+    { "arm": 13, "color": "#f4f1de", "hang": ["whale", "boat"] } ] }
+}

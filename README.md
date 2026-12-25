@@ -1,0 +1,85 @@
+# danglewise
+
+**Ask any AI for a hanging mobile. This works out how it balances, and prints it.**
+
+![A mobile with a whale, a boat, a moon and stars hangs level. The whale is cut off and everything tips over. It is hung back up and turns in the breeze](docs/demo.gif)
+
+Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. Your AI only has to think up something lovely.
+
+A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen. The office, in orbit around the coffee.
+
+## Make one
+
+1. Open [`danglewise.html`](danglewise.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what should hang there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back. Blow on it. Cut something off and watch it tip.
+4. Print it on card, cut out the pieces, glue them and tie them together. The first page shows how.
+
+danglewise itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![Four cats, a ball of yarn and a fish hanging from purple arms](docs/page.png)
+
+## Making it for real
+
+You need card, scissors, glue, a ruler, a needle and thread.
+
+- Print every page on the **same card**, at 100%. Any card from 160 to 250 g/m² works, because only the weight of one piece compared with another matters. A4 and Letter both work.
+- Each piece comes twice, for the front and the back. Glue the two together with the thread between them, and it looks right from both sides.
+- Tie it from the bottom up. The drawing shows how long each thread is, and beside each hole is a tiny picture of what hangs there.
+- Still a little crooked? A drop of glue or a bit of tape on the side that is too high fixes it.
+
+It is a decoration, not a toy. Hang it high, out of reach of babies and small children.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "danglewise": { "command": "node", "args": ["/path/to/danglewise/bin/danglewise.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a mobile with my daughter's name and three foxes". The AI gets a picture of the hanging mobile, so it can look at its own design and improve it. The page lands in a `danglewise` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/danglewise/SKILL.md`](skills/danglewise/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/danglewise.mjs make examples/whale.json --picture
+```
+
+It writes the page and a picture, and exits with 0 when the mobile hangs level and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI draws figures from simple shapes and says what hangs from what. It never has to think about balance. This is a complete mobile:
+
+```json
+{
+  "name": "Day and night",
+  "background": "#23395b",
+  "figures": [
+    { "name": "sun", "size": 8, "parts": [{ "shape": "oval", "size": [8, 8], "at": [0, 0], "color": "#ffbf3c" }] },
+    { "name": "star", "size": 5, "parts": [{ "shape": "star", "size": [5, 5], "at": [0, 0], "color": "#fff3b0" }] }
+  ],
+  "mobile": { "arm": 20, "color": "#ffffff", "hang": ["sun", { "arm": 12, "color": "#ffffff", "hang": ["star", "star"] }] }
+}
+```
+
+The full format is in the [guide the AI reads](skills/danglewise/SKILL.md), and there are five mobiles to start from in [`examples`](examples).
+
+## Good to know
+
+- **How does it know the weight?** Everything is cut from the same card, so twice the area weighs twice as much. danglewise measures the area inside each cutting line, including the arms.
+- **What does it check?** That every figure is one solid piece and hangs upright, that no side is too heavy for its arm, and that nothing can touch, whichever way it turns. If something is wrong, the page writes a fix request for your AI.
+- **What does it leave out?** The weight of the thread, glue and ink. They are small, but they are why a real one may need that drop of glue.
+
+## Licence
+
+[MIT](LICENSE). The mobiles you make are yours.

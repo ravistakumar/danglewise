@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>danglewise: hanging mobiles that really balance</title>
+<meta name="description" content="Ask any AI for a hanging mobile. danglewise works out how it balances, and prints it. Free.">
+<meta property="og:title" content="This mobile hangs perfectly level">
+<meta property="og:description" content="Blow on it, cut something off, then print your own. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4572e'/%3E%3Cpath d='M18 3v6M6 14v6M26 14v4' stroke='%23fff' stroke-width='1.500'/%3E%3Cpath d='M5 14q11-9 22 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='23' r='4' fill='%23ffd166'/%3E%3Cpath d='M22 18h8v7h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="stage" role="img" tabindex="0" aria-label="A hanging mobile"></canvas>
+<div id="words"><h2 id="title"></h2><p id="line"></p><p id="news" aria-live="polite"></p></div>
+<div id="controls"><button id="go">Blow on it</button><button id="mend" hidden>Hang it back up</button><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<nav id="shelf" aria-label="Example mobiles"></nav>
+<aside id="panel">
+  <header>
+    <h1>danglewise</h1>
+    <p>Ask any AI for a hanging mobile. This works out how it balances, and prints it.</p>
+  </header>
+  <section>
+    <h2>1. What should hang there?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this mobile">
+      <label><input type="radio" name="mode" value="new" checked><span>A new mobile</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+  </section>
+  <section>
+    <h2>3. Make it for real</h2>
+    <p class="hint">You need card, scissors, glue, a ruler, a needle and thread. No weighing: every hole is printed in the right place.</p>
+    <button id="print" class="main">Print it</button>
+    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <p id="facts" class="hint" aria-live="polite"></p>
+  </section>
+</aside>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
