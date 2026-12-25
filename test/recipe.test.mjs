@@ -26,3 +26,8 @@ test("the prompts carry the wish, the guide and the mobile", () => {
   assert.match(changePrompt("add a hat", plain(parseRecipe(EXAMPLE))), /add a hat[^]*Breakfast in space/);
   assert.match(fixPrompt(["the hat falls"], "{ broken"), /the hat falls[^]*\{ broken/);
 });
+test("too many points in all are refused, and a full recipe is still hung up quickly", () => {
+  const full = (lines) => ({ figures: ["a", "b"].map((name) => ({ name, size: 14, parts: Array.from({ length: lines }, (_, k) => ({ shape: "line", points: Array.from({ length: 50 }, (_, i) => [Math.cos(i * 2.6 + k) * 10, Math.sin(i * 2.6 + k) * 10]), thick: 0.3, color: "#e4572e" })) })), mobile: { arm: 24, hang: ["a", "b"] } });
+  assert.throws(() => parseRecipe(full(21)), /2100. Use at most 2000/);
+  const t = process.cpuUsage(); hangUp(parseRecipe(full(20))); assert.ok(process.cpuUsage(t).user < 4e6);
+});

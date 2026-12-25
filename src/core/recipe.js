@@ -53,6 +53,7 @@ export function parseRecipe(input) {
   if (!problems.length && (!recipe.mobile || typeof recipe.mobile === "string")) problems.push('The recipe needs "mobile", for example "mobile": { "arm": 20, "hang": ["moon", "star"] }.');
   if (hung > 16) problems.push("The mobile can hold at most 16 figures.");
   if (!problems.length) for (const f of recipe.figures) if (!used.has(f.name)) problems.push(`"${f.name}" is never hung up. Add it to a "hang" list, or remove it.`);
+  const dots = recipe.figures.flatMap((f) => f.parts).reduce((a, p) => a + (p.points?.length ?? 0), 0); if (dots > 2000) problems.push(`All "points" together are ${dots}. Use at most 2000 in the whole recipe, with simpler shapes.`);
   if (problems.length) throw new RecipeError([...new Set(problems)].slice(0, 12));
   return recipe;
 }

@@ -155,11 +155,26 @@ function away(poly, x, y) {
   }
   return inside ? -Math.sqrt(d) : Math.sqrt(d);
 }
+// Lowers f to the distance from one outline, minus "edge" (negative inside). Exact close to the line that will be cut, and cut off further away, because only that line matters.
+function press(f, nx, p, [i0, i1, j0, j1], x0, y0, step, edge) {
+  const w = i1 - i0, reach = Math.abs(edge) + step * 2; if (w < 1 || j1 <= j0) return;
+  const near = new Float64Array(w * (j1 - j0)).fill(reach * reach), hits = Array.from({ length: j1 - j0 }, () => []);
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [ax, ay] = p[j], [bx, by] = p[i], ex = bx - ax, ey = by - ay, l = ex * ex + ey * ey || 1;
+    for (let v = Math.max(j0, Math.floor((Math.min(ay, by) - reach - y0) / step)); v < Math.min(j1, Math.ceil((Math.max(ay, by) + reach - y0) / step) + 1); v++) {
+      const y = y0 + v * step; if (ay > y !== by > y) hits[v - j0].push((ex * (y - ay)) / ey + ax);
+      let s = 0, e = 1; if (ey) { s = (y - reach - ay) / ey; e = (y + reach - ay) / ey; if (s > e) [s, e] = [e, s]; s = Math.max(0, Math.min(1, s)); e = Math.max(0, Math.min(1, e)); } // the piece of this side that is near this row
+      const xa = ax + ex * s, xb = ax + ex * e, to = Math.min(i1, Math.ceil((Math.max(xa, xb) + reach - x0) / step) + 1);
+      for (let u = Math.max(i0, Math.floor((Math.min(xa, xb) - reach - x0) / step)); u < to; u++) { const x = x0 + u * step, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / l)), q = (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2, k = (v - j0) * w + u - i0; if (q < near[k]) near[k] = q; }
+    }
+  }
+  for (let v = j0; v < j1; v++) { const h = hits[v - j0].sort((a, b) => a - b); let n = 0; for (let u = i0; u < i1; u++) { while (n < h.length && h[n] <= x0 + u * step) n++; const d = Math.sqrt(near[(v - j0) * w + u - i0]), z = (n % 2 ? -d : d) - edge, k = v * nx + u; if (z < f[k]) f[k] = z; } }
+}
 // The line to cut along: all shapes together with a thin white edge. Returns the loops, biggest first, and holes with a negative area.
 function cutline(polys, edge) {
   const step = 0.1, boxes = polys.map((p) => [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))]), pad = edge + step * 2;
   const x0 = Math.min(...boxes.map((b) => b[0])) - pad, y0 = Math.min(...boxes.map((b) => b[1])) - pad, nx = Math.ceil((Math.max(...boxes.map((b) => b[2])) + pad - x0) / step) + 1, ny = Math.ceil((Math.max(...boxes.map((b) => b[3])) + pad - y0) / step) + 1, f = new Float64Array(nx * ny).fill(1);
-  polys.forEach((p, k) => { const [a, b, c, d] = boxes[k]; for (let j = Math.max(0, Math.floor((b - pad - y0) / step)); j < Math.min(ny, Math.ceil((d + pad - y0) / step) + 1); j++) for (let i = Math.max(0, Math.floor((a - pad - x0) / step)); i < Math.min(nx, Math.ceil((c + pad - x0) / step) + 1); i++) { const v = away(p, x0 + i * step, y0 + j * step) - edge; if (v < f[j * nx + i]) f[j * nx + i] = v; } });
+  polys.forEach((p, k) => { const [a, b, c, d] = boxes[k]; press(f, nx, p, [Math.max(0, Math.floor((a - pad - x0) / step)), Math.min(nx, Math.ceil((c + pad - x0) / step) + 1), Math.max(0, Math.floor((b - pad - y0) / step)), Math.min(ny, Math.ceil((d + pad - y0) / step) + 1)], x0, y0, step, edge); });
   for (let k = 0; k < f.length; k++) if (Math.abs(f[k]) < 1e-9) f[k] = 1e-9;
   // Walk along the edge of the grid's inside, keeping the inside on the left.
   const next = new Map(), pts = new Map(), pt = (a, b) => { const k = a < b ? a * nx * ny + b : b * nx * ny + a; if (!pts.has(k)) { const t = f[a] / (f[a] - f[b]), ax = a % nx, ay = (a - ax) / nx, bx = b % nx, by = (b - bx) / nx; pts.set(k, [x0 + (ax + (bx - ax) * t) * step, y0 + (ay + (by - ay) * t) * step]); } return k; };
@@ -235,6 +250,7 @@ function parseRecipe(input) {
   if (!problems.length && (!recipe.mobile || typeof recipe.mobile === "string")) problems.push('The recipe needs "mobile", for example "mobile": { "arm": 20, "hang": ["moon", "star"] }.');
   if (hung > 16) problems.push("The mobile can hold at most 16 figures.");
   if (!problems.length) for (const f of recipe.figures) if (!used.has(f.name)) problems.push(`"${f.name}" is never hung up. Add it to a "hang" list, or remove it.`);
+  const dots = recipe.figures.flatMap((f) => f.parts).reduce((a, p) => a + (p.points?.length ?? 0), 0); if (dots > 2000) problems.push(`All "points" together are ${dots}. Use at most 2000 in the whole recipe, with simpler shapes.`);
   if (problems.length) throw new RecipeError([...new Set(problems)].slice(0, 12));
   return recipe;
 }
