@@ -2,6 +2,8 @@
 
 **Ask any AI for a hanging mobile. This works out how it balances, and prints it.**
 
+**[Open danglewise](https://ravistakumar.github.io/danglewise/)** on your phone or computer. Nothing to install, no account.
+
 ![A mobile with a whale, a boat, a moon and stars hangs level. The whale is cut off and everything tips over. It is hung back up and turns in the breeze](docs/demo.gif)
 
 Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. Your AI only has to think up something lovely.
@@ -10,12 +12,12 @@ A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen.
 
 ## Make one
 
-1. Open [`danglewise.html`](danglewise.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open danglewise](https://ravistakumar.github.io/danglewise/).
 2. Say what should hang there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Blow on it. Cut something off and watch it tip.
 4. Print it on card, cut out the pieces, glue them and tie them together. The first page shows how.
 
-danglewise itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`danglewise.html`](danglewise.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. danglewise itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![Four cats, a ball of yarn and a fish hanging from purple arms](docs/page.png)
 
@@ -79,6 +81,7 @@ The full format is in the [guide the AI reads](skills/danglewise/SKILL.md), and 
 - **How does it know the weight?** Everything is cut from the same card, so twice the area weighs twice as much. danglewise measures the area inside each cutting line, including the arms.
 - **What does it check?** That every figure is one solid piece and hangs upright, that no side is too heavy for its arm, and that nothing can touch, whichever way it turns. If something is wrong, the page writes a fix request for your AI.
 - **What does it leave out?** The weight of the thread, glue and ink. They are small, but they are why a real one may need that drop of glue.
+- **How sure is it?** The tests weigh and balance every example in a second way. Nobody has hung a real one yet. If yours goes wrong, please [open an issue](https://github.com/ravistakumar/danglewise/issues) with a photo.
 
 ## Licence
 
