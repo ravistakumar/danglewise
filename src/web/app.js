@@ -53,7 +53,7 @@ async function open(input, { key = null, shared = false } = {}) {
   let recipe, next;
   try { recipe = parseRecipe(input); next = hangUp(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a mobile yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["danglewise couldn't hang this up. Ask your AI for a simpler mobile."], { fixable: !shared }); return false;
+    trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a mobile yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["danglewise couldn't hang this up. Ask your AI for a simpler mobile."], { fixable: !shared }); return false;
   }
   current = plain(recipe); hung = next; report = judge(recipe, hung); scene = new Scene(hung); failed = null; link = ""; trouble("", []); if (!report.works) trouble("It won't hang properly yet", report.problems);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); document.documentElement.style.setProperty("--on", pale(current.background) ? "#1d2433" : "#ffffff"); document.documentElement.style.setProperty("--wall", current.background);
