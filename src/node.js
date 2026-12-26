@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { parseRecipe } from "./core/recipe.js";
+import { parseRecipe, plain } from "./core/recipe.js";
 import { hangUp } from "./core/mobile.js";
 import { art, still } from "./core/sheets.js";
 import { judge } from "./core/report.js";
@@ -14,7 +14,7 @@ export const fileName = (name) => name.toLowerCase().normalize("NFD").replace(/[
 
 export function mobilePage(recipe) {
   const page = fs.readFileSync(path.join(root, "danglewise.html"), "utf8");
-  const data = `<script type="application/json" id="mobile-recipe">${JSON.stringify(recipe).replace(/</g, "\\u003c")}</script>\n`;
+  const data = `<script type="application/json" id="mobile-recipe">${JSON.stringify(plain(recipe)).replace(/</g, "\\u003c")}</script>\n`;
   const at = page.lastIndexOf('<script type="module">');
   return page.slice(0, at) + data + page.slice(at);
 }

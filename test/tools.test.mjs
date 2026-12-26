@@ -6,7 +6,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { handle } from "../src/mcp.js";
-import { fileName } from "../src/node.js";
+import { fileName, mobilePage } from "../src/node.js";
+import { parseRecipe } from "../src/core/recipe.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), bin = path.join(root, "bin/danglewise.mjs");
 const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "danglewise-")));
@@ -35,6 +36,13 @@ test("make writes a page and a preview picture, and never replaces one", () => {
   assert.equal(a.status, 0, a.stderr); assert.match(a.stdout, /5 pieces that hang level/);
   const r = JSON.parse(b.stdout); assert.equal(r.html, path.join(dir, `${slug}-2.html`)); assert.ok(isPng(fs.readFileSync(r.picture)));
   assert.match(fs.readFileSync(path.join(dir, `${slug}.html`), "utf8"), /id="mobile-recipe">\{"name":/);
+});
+test("a saved page opens on its own mobile, for every example", () => {
+  for (const f of fs.readdirSync(path.join(root, "examples")).filter((n) => n.endsWith(".json"))) {
+    const recipe = parseRecipe(fs.readFileSync(path.join(root, "examples", f), "utf8"));
+    const saved = mobilePage(recipe).match(/id="mobile-recipe">(.*?)<\/script>/)[1];
+    assert.deepEqual(parseRecipe(saved), recipe, f);
+  }
 });
 test("a name can't break out of the page or the folder", () => {
   const r = JSON.parse(run(["make", "-", "--json"], JSON.stringify({ ...good, name: "../../x </script><script>alert(1)" })).stdout);
