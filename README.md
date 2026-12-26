@@ -15,8 +15,8 @@ A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen.
 ## Make one
 
 1. [Open danglewise](https://ravistakumar.github.io/danglewise/).
-2. Say what should hang there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Press **Blow on it**. Tap a figure to cut it off, and watch the mobile tip.
+2. Say what should hang there and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**. Press **Blow on it**. Tap a figure to cut it off, and watch the mobile tip.
 4. Press **Print it** and use card. Cut out the pieces, glue them and tie them together. The first page shows how.
 
 The whole app is one file, so you can also keep it: open [`danglewise.html`](danglewise.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. danglewise itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.

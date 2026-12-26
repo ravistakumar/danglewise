@@ -42,3 +42,25 @@ button:hover { border-color: var(--paper); } button:disabled { opacity: .55; cur
   #paper { display: block; color: var(--ink); } #paper > div { position: relative; width: 19cm; height: 26.7cm; margin: .6cm auto 0; break-after: page; overflow: hidden; } #paper > div:last-child { break-after: auto; } #paper svg { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   #paper h2 { font-size: 21pt; margin: 0; line-height: 1.1; } #paper h2 + p { font-size: 11pt; margin: 1mm 0 2mm; } #paper ol { margin: 3mm 0 0; padding-left: 6mm; font-size: 11pt; line-height: 1.35; columns: 2; column-gap: 8mm; } #paper li { margin-bottom: 1.8mm; break-inside: avoid; } #paper footer p { margin: 0 0 1mm; } #paper footer { position: absolute; left: 0; right: 0; bottom: 1mm; font-size: 9pt; } #paper i { display: inline-block; width: 5cm; height: 1.6mm; border: solid; border-width: 0 .4mm .4mm; margin-right: 2mm; }
 }
+
+/* the trip to a chatbot and back */
+.ask { font-size: 14.5px; font-weight: 600; margin: 9px 0 8px; } .chats { display: flex; gap: 6px; } .chats a, #paste, #welcome [data-paste] { background: #e4572e; color: #fff; border: 0; border-radius: 10px; font-weight: 800; text-decoration: none; min-height: 50px; } .chats a { flex: 1; display: grid; place-items: center; } .chats a:hover, #paste:hover, #welcome [data-paste]:hover { filter: brightness(1.1); background: #e4572e; } #paste { width: 100%; margin: 0 0 8px; }
+#panel .plain { width: auto; border: 0; background: none; padding: 6px 0; min-height: 44px; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#welcome { position: fixed; z-index: 4; left: calc(50% + 186px); bottom: 168px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fffdf5; color: #1d1a22; padding: 10px 10px 10px 18px; border-radius: 10px; box-shadow: 0 8px 30px #0007; } #welcome p { font-size: 15px; line-height: 1.3; margin: 0; } #welcome button { flex: none; white-space: nowrap; padding: 9px 16px; } #welcome #later { background: none; border: 0; color: inherit; width: 44px; min-height: 44px; padding: 0; }
+.away #toast.on { z-index: 6; } .filming #welcome { display: none; } #shelf [data-mine] span { margin: 0; color: inherit; }
+@media (min-width: 821px) { #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; } #shelf button { flex: none; } }
+@media (max-width: 820px) { #welcome { left: 10px; right: 10px; bottom: 10px; transform: none; } #welcome p { flex: 1; } #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; pointer-events: auto; } #shelf button { flex: none; } #shelf [data-mine] span { display: block; } }
+#begin { background: #e4572e !important; color: #fff !important; } #begin span { font-weight: 800; color: inherit; margin: 0; } #begin small { font-size: 13px; line-height: 1.1; font-weight: 800; text-align: left; } @media (min-width: 821px) { #shelf #begin { display: none; } }
+.landed #toast { visibility: hidden; } #shelf [data-mine] small { display: block; width: 100%; padding: 0 4px; font-size: 11px; line-height: 1.2; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #trouble ul { margin-bottom: 10px; }
+.ask { text-wrap: balance; } @media (max-width: 480px) { #welcome p span { display: none; } #welcome { padding-left: 14px; gap: 6px; } #welcome #later { width: 40px; } } .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } body:has(#trouble:not([hidden])) #welcome { display: none; }
+@media print { #welcome { display: none !important; } }
+/* on a computer step 2 is always in view, so its button lights up and no bar covers the scene */
+@media (min-width: 821px) { #welcome { display: none; } .away #paste { animation: here 1.6s ease-in-out infinite; } }
+@keyframes here { 50% { box-shadow: 0 0 0 5px #ffffffb0, 0 0 0 8px #e4572e; } }
+@media (max-width: 820px) { #toast { width: max-content; } }
+@media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } }
+#shelf #begin, #shelf [data-mine] { width: auto; max-width: 124px; border-radius: 10px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 6px; } #shelf #begin { width: 104px; }
+#shelf [data-mine] { background: #fffdf5; color: #1d1a22; border: 2px solid #0000; -webkit-mask: none; mask: none; outline: 0; } #shelf [data-mine][aria-current=true] { border-color: #e4572e; background: #fffdf5; color: #1d1a22; box-shadow: none; } #shelf [data-mine] span { font-size: 20px; } #shelf [data-mine] small { width: auto; padding: 0; font-size: 13px; }
+@media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
+#what { display: none; } @media (max-width: 820px) { #what { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; text-align: center; } .friend #what { display: none; } }
+@media (max-width: 820px) { .away #toast { bottom: 96px; } }
