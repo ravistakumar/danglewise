@@ -62,8 +62,8 @@ ${EXAMPLE}
 const front = `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>danglewise: hanging mobiles that really balance</title>
-<meta property="og:title" content="This mobile hangs perfectly level">
+<title>danglewise: hang up a name and watch it find its balance</title>
+<meta property="og:title" content="Hang up somebody's name">
 <meta property="og:description" content="Blow on it, cut something off, then print your own. Free, works with any chatbot.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ravistakumar.github.io/danglewise/docs/page.png">

@@ -5,7 +5,7 @@ import { RecipeError } from "../src/core/recipe.js";
 import { chatPrompt } from "../src/core/prompt.js";
 import { saveMobile, version } from "../src/node.js";
 
-const HELP = `danglewise ${version}: ask any AI for a hanging mobile that really balances
+const HELP = `danglewise ${version}: ask any AI for a hanging mobile, with the balance worked out
 
   danglewise make mobile.json            check the balance, and write a page to look at and print
   danglewise prompt "our dog in space"   print the text to paste into any chatbot
