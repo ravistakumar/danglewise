@@ -4,7 +4,9 @@
 
 **[Open danglewise](https://ravistakumar.github.io/danglewise/)** on your phone or computer. Nothing to install, no account.
 
-![A mobile with a whale, a boat, a moon and stars hangs level. The whale is cut off and everything tips over. It is hung back up and turns in the breeze](docs/demo.gif)
+[![Someone types an idea into danglewise, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a hanging mobile with four cats and a fish hangs level, and tips over when one cat is cut off. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/cats.json).</sub>
 
 Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. Your AI only has to think up something lovely.
 
@@ -13,21 +15,32 @@ A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen.
 ## Make one
 
 1. [Open danglewise](https://ravistakumar.github.io/danglewise/).
-2. Say what should hang there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
-3. Paste the answer back. Blow on it. Cut something off and watch it tip.
-4. Print it on card, cut out the pieces, glue them and tie them together. The first page shows how.
+2. Say what should hang there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
+3. Paste the answer back. Press **Blow on it**. Tap a figure to cut it off, and watch the mobile tip.
+4. Press **Print it** and use card. Cut out the pieces, glue them and tie them together. The first page shows how.
 
 The whole app is one file, so you can also keep it: open [`danglewise.html`](danglewise.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. danglewise itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![Four cats, a ball of yarn and a fish hanging from purple arms](docs/page.png)
+![A mobile with a whale, a boat, a moon and stars hangs level. The whale is cut off and everything tips over. It is hung back up and turns in the breeze](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[danglewise<br/>works out every balance point]
+    C -->|good| D[Print it, hang it up]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Making it for real
 
 You need card, scissors, glue, a ruler, a needle and thread.
 
 - Print every page on the **same card**, at 100%. Any card from 160 to 250 g/m² works, because only the weight of one piece compared with another matters. A4 and Letter both work.
-- Each piece comes twice, for the front and the back. Glue the two together with the thread between them, and it looks right from both sides.
-- Tie it from the bottom up. The drawing shows how long each thread is, and beside each hole is a tiny picture of what hangs there.
+- Each piece comes twice, for the front and the back. Figures: glue the two halves with the thread between them. Arms: glue first, let them dry, then make the holes.
+- Tie it from the bottom up. The drawing shows how long each thread is, and beside each hole is a tiny picture or letter that says what hangs there.
 - Still a little crooked? A drop of glue or a bit of tape on the side that is too high fixes it.
 
 It is a decoration, not a toy. Hang it high, out of reach of babies and small children.
@@ -60,6 +73,9 @@ It writes the page and a picture, and exits with 0 when the mobile hangs level a
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI draws figures from simple shapes and says what hangs from what. It never has to think about balance. This is a complete mobile:
 
 ```json
@@ -75,6 +91,8 @@ The AI draws figures from simple shapes and says what hangs from what. It never 
 ```
 
 The full format is in the [guide the AI reads](skills/danglewise/SKILL.md), and there are five mobiles to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
