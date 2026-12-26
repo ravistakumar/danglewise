@@ -13,7 +13,7 @@ let current = null, hung = null, scene = null, report = null, problems = [], fai
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("danglewise");
-function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. If your AI asked you something, answer it there first. Then copy its whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
 }
@@ -127,7 +127,7 @@ async function unpack(s) {
 // The link is made as soon as a mobile opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; if (online) shorten(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#mobile=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. It opens with your mobile already hanging.", say: toast }); else if (current) copy(JSON.stringify(current, null, 2), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. It opens with your mobile already hanging.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new mobile."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#mobile=")) return false; const m = location.hash.match(/^#mobile=([\w-]+)$/) ?? [];
@@ -145,7 +145,7 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);

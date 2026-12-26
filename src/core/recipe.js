@@ -13,7 +13,7 @@ function readJson(input) {
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
-  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no mobile in this text. Copy your AI's whole answer, with the part between { and }."]);
+  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no mobile in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
 }
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, max) : "");
 const letters = (v, max) => [...text(v, 40).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")].filter((c) => c === " " || LETTERS.includes(c)).join("").trim().slice(0, max);
