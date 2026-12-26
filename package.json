@@ -1,7 +1,7 @@
 {
   "name": "danglewise",
   "version": "0.1.0",
-  "description": "Ask any AI for a hanging mobile, with every tie point worked out so that it hangs level. Print, cut, hang.",
+  "description": "Hang up somebody's name, or ask any AI for a hanging mobile, with every tie point worked out so that it hangs level. Print, cut, hang.",
   "type": "module",
   "license": "MIT",
   "author": "Ravi Subedi",
@@ -10,6 +10,6 @@
   "files": ["bin", "src", "examples", "skills", "danglewise.html"],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/balance.test.mjs test/recipe.test.mjs test/tools.test.mjs test/chat.test.mjs"
+    "test": "node --test test/balance.test.mjs test/recipe.test.mjs test/tools.test.mjs test/chat.test.mjs test/yours.test.mjs"
   }
 }

@@ -7,9 +7,11 @@ import { Scene } from "./scene.js";
 import { wake, mute, isMuted, tape, whoosh, snip, thud, chime, level, lullaby } from "./sound.js";
 import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
+import { design, clean, hello, SAMPLE, MOST } from "../core/yours.js";
+import { maker } from "./bench.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), pen = canvas.getContext("2d"), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current = null, hung = null, scene = null, report = null, problems = [], failed = null, link = "", film = null, view = null;
+let current = null, hung = null, scene = null, report = null, problems = [], failed = null, link = "", film = null, view = null, yours = null; // yours: one that a person made by hand, and where they are with it
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("danglewise");
@@ -22,40 +24,41 @@ function trouble(title, list, { fixable = true } = {}) { const again = /^That is
 const degrees = (r) => Math.round((Math.abs(r) * 180) / Math.PI);
 const missing = () => scene.items.filter((o) => o.gone);
 function news(text, big = false) { $("news").textContent = text; $("news").classList.toggle("big", big); $("mend").hidden = !missing().length; }
-const calmNews = () => news(problems.length ? "It needs a small fix first." : "You can print it and hang it up. Tap a figure to cut it off.");
+const calmNews = () => news(yours ? "" : problems.length ? "It needs a small fix first." : "You can print it and hang it up. Tap a figure to cut it off.");
 function cut(o) {
-  scene.cut(o); snip(); setTimeout(thud, 750); const tips = hung.arms.filter((a) => !scene.hidden(scene.of.get(a))).map((a) => degrees(scene.rest(a))), most = Math.max(...tips);
-  news(missing().length === 1 ? `Without the ${o.n.figure.name}, it tips over by ${most}°.` : `It tips over by ${most}°.`, true);
+  scene.cut(o); snip(); setTimeout(thud, 750);
+  if (yours?.phase === "make") { clearTimeout(cut.timer); const mine = bench.off(o.n.figure.name); say(mine ? "Now it tips over…" : "Their name has to stay.", ""); cut.timer = setTimeout(() => { if (yours?.phase === "make") { bench.again(); level(); } }, 1100); return; } const tips = hung.arms.filter((a) => !scene.hidden(scene.of.get(a))).map((a) => degrees(scene.rest(a))), most = Math.max(...tips);
+  news(missing().length === 1 ? `Without the ${o.n.figure.name.replace(/ \d+$/, "")}, it tips over by ${most}°.` : `It tips over by ${most}°.`, true);
 }
-$("go").onclick = () => { if (film || !scene) return; wake(); whoosh(); scene.blow(calm ? 0.35 : 1, Math.random() < 0.5 ? -1 : 1); };
+$("go").onclick = () => { if (film || !scene) return; if (yours?.phase === "gift") { yours.phase = "blown"; setTimeout(words, calm ? 0 : 900); } wake(); whoosh(); scene.blow(calm ? 0.35 : 1, Math.random() < 0.5 ? -1 : 1); };
 $("mend").onclick = () => { if (film) return; wake(); scene.mend(); level(); calmNews(); if (innerWidth <= 820) $("go").focus({ preventScroll: true }); };
 const spot = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
 canvas.addEventListener("click", (e) => { if (film || !scene || !view) return; const o = scene.pick(view, ...spot(e)); if (o) { wake(); cut(o); } });
 let sweep = null; // moving the mouse quickly past the mobile stirs the air
 canvas.addEventListener("pointermove", (e) => { if (film || !scene || !view) return; const [x, y] = spot(e); canvas.style.cursor = e.pointerType === "mouse" && scene.pick(view, x, y) ? "pointer" : ""; if (sweep && !calm) { const v = (x - sweep) / 60; if (Math.abs(v) > 0.3) scene.blow(Math.min(0.12, Math.abs(v) * 0.06), Math.sign(v)); } sweep = x; });
-canvas.addEventListener("keydown", (e) => { if (film || !scene || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); const o = scene.items.find((i) => i.n.kind === "figure" && !scene.hidden(i)); wake(); if (o) cut(o); });
+canvas.addEventListener("keydown", (e) => { if (film || !scene || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); const l = scene.items.filter((i) => i.n.kind === "figure" && !scene.hidden(i)), o = l.find((i) => yours?.phase !== "make" || yours.d.things.includes(i.n.figure.name)) ?? l[0]; wake(); if (o) cut(o); });
 
 let last = 0;
 function wall(c, w, h) { c.fillStyle = current.background; c.fillRect(0, 0, w, h); const g = c.createRadialGradient(w * 0.55, h * 0.3, 0, w * 0.55, h * 0.3, Math.max(w, h) * 0.8); g.addColorStop(0, "rgba(255,255,255,.13)"); g.addColorStop(1, "rgba(0,0,0,.13)"); c.fillStyle = g; c.fillRect(0, 0, w, h); }
 function tick(now) {
-  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  const dt = Math.min(scene?.fresh === 1 ? 0.016 : 0.1, (now - last) / 1000 || 0); last = now; // the first step after a change is small, however long the change took
   if (film) film.tick(dt);
   else if (scene) {
-    for (let left = calm ? dt * 0.4 : dt; left > 0; left -= 0.02) if (scene.step(Math.min(left, 0.02))) chime();
+    if (!(scene.high > 0.12)) document.body.classList.remove("landing"); for (let left = calm ? dt * 0.4 : dt; left > 0; left -= 0.02) if (scene.step(Math.min(left, 0.02))) chime();
     const dpr = Math.min(2, devicePixelRatio || 1), cw = canvas.clientWidth, ch = canvas.clientHeight, w = Math.round(cw * dpr), h = Math.round(ch * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    pen.setTransform(1, 0, 0, 1, 0, 0); wall(pen, w, h); pen.scale(dpr, dpr); view = scene.view(cw, ch, innerWidth > 820 ? [372 + 24, 172, cw - 24, ch - 176] : [10, 176, cw - 10, ch - 158]); scene.draw(pen, view, current.background);
+    pen.setTransform(1, 0, 0, 1, 0, 0); wall(pen, w, h); pen.scale(dpr, dpr); const side = innerWidth > 820 && !document.body.classList.contains("solo") ? 372 : 0, high = yours ? $("words").getBoundingClientRect().bottom + (innerWidth > 820 ? 0 : scrollY) + 34 : innerWidth > 820 ? 172 : 176, low = yours ? (yours.phase === "make" ? 286 : /^(gift|blown)$/.test(yours.phase) ? 118 : 158) : innerWidth > 820 ? 176 : 158; if (yours) { tick.top = tick.top ? tick.top + (high - tick.top) * 0.12 : high; } view = scene.view(cw, ch, innerWidth > 820 ? [side + 24, yours ? tick.top : high, cw - 24, ch - low - (yours ? 18 : 0)] : [10, yours ? tick.top : high, cw - 10, ch - low]); scene.draw(pen, view, current.background);
   }
   requestAnimationFrame(tick);
 }
 const pale = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 3 + ((n >> 8) & 255) * 6 + (n & 255)) / 2550 > 0.5; };
 
 async function open(input, { key = null, shared = false } = {}) {
-  let recipe, next;
+  let recipe, next; const own = typeof input === "string" && input.startsWith('{"hung":') ? input : null; if (own) { try { showYours(clean(JSON.parse(own).hung), "done", key); return true; } catch { /* then it is read like any other answer */ } }
   try { recipe = parseRecipe(input); next = hangUp(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
     trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a mobile yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["danglewise couldn't hang this up. Ask your AI for a simpler mobile."], { fixable: !shared }); return false;
   }
-  current = plain(recipe); hung = next; report = judge(recipe, hung); scene = new Scene(hung); failed = null; link = ""; trouble("", []); if (!report.works) trouble("It won't hang properly yet", report.problems);
+  if (yours) leaveYours(); current = plain(recipe); hung = next; report = judge(recipe, hung); scene = new Scene(hung); failed = null; link = ""; trouble("", []); if (!report.works) trouble("It won't hang properly yet", report.problems);
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); document.documentElement.style.setProperty("--on", pale(current.background) ? "#1d2433" : "#ffffff"); document.documentElement.style.setProperty("--wall", current.background);
   $("title").textContent = current.name; $("line").textContent = current.line; document.title = `${current.name}, a danglewise mobile`; canvas.setAttribute("aria-label", `A hanging mobile: ${current.name}. ${current.line} Press Enter to cut something off.`);
   $("facts").textContent = `${report.wide} cm wide and ${report.tall} cm tall, made of ${report.pieces} pieces.`; calmNews(); makeLink(); return true;
@@ -125,11 +128,12 @@ async function unpack(s) {
   return out + decoder.decode();
 }
 // The link is made as soon as a mobile opens, because Safari only allows copying right at the click.
-function makeLink() { const r = current; if (online) shorten(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#mobile=${z}`; }, () => {}); }
+function makeLink() { const r = current; if (online) shorten(yours ? yours.d : r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#${yours ? "hung" : "mobile"}=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
 $("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. It opens with your mobile already hanging.", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new mobile."], { fixable: false });
 async function fromLink() {
+  if (location.hash.startsWith("#hung=")) { const h = location.hash.match(/^#hung=([\w-]{1,4000})$/); try { const d = clean(JSON.parse(await unpack(h[1]))); if (!d.to && !d.things.length) throw new Error("empty"); showYours(d, "gift"); return true; } catch { brokenLink(); return false; } }
   if (!location.hash.startsWith("#mobile=")) return false; const m = location.hash.match(/^#mobile=([\w-]+)$/) ?? [];
   try { if (!m[1] || m[1].length > 20000) throw new Error("too long"); return await open(JSON.parse(await unpack(m[1])), { shared: true }); } catch { brokenLink(); return false; }
 }
@@ -146,13 +150,56 @@ function showMine(now = "") {
   });
 }
 $("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+{ const b = document.createElement("button"); b.dataset.key = "name"; b.setAttribute("aria-label", "Maya's name"); b.title = "Maya's name"; b.textContent = "👧"; b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; trouble("", []); showYours(SAMPLE, "sample", "name"); scrollTo({ top: 0 }); }; $("shelf").append(b); }
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
 }
 showMine();
+
+// Make one by hand for somebody. It is hung up again at every change, and glides to its new balance.
+const bench = maker({ box: $("bench"), full: () => say(`${MOST.things} things is all it can hold.`, "Tap one up there to cut it off."), show: (d, tab) => { showYours(d, "make"); const [a, b] = { who: ["Who is it for?", "Their name hangs in the middle."], things: ["What should hang there?", innerWidth < 350 ? "Tap one up there to cut it off." : "Tap to hang it up. Tap it up there to cut it off."], note: [d.note.trim() || "What do you want to tell them?", d.note.trim() ? "They read this when they blow on it." : ""], colors: ["Pick the colors.", ""] }[tab]; say(a, b); $("mine").textContent = bench.last ? "Done" : "Next"; document.body.classList.toggle("at-things", tab === "things"); } });
+function say(a, b) { $("title").textContent = a; $("line").textContent = b; $("title").classList.toggle("long", a.length > 44); }
+function leaveYours() { yours = null; tick.top = 0; bench.leave(); clearTimeout(cut.timer); words(); }
+function showYours(d, phase, key = null) {
+  const made = design(d), same = yours && scene; if (!yours) { tick.top = 0; trouble("", []); }
+  current = plain(made.recipe); hung = made.hung; report = made.report; scene = new Scene(hung, same && phase !== "gift" ? scene : null); yours = { d: made.made, phase }; failed = null; link = "";
+  if (phase === "gift" && !calm) scene.lower(); if (phase !== "make") bench.leave();
+  document.documentElement.style.setProperty("--on", pale(current.background) ? "#1d2433" : "#ffffff"); document.documentElement.style.setProperty("--wall", current.background);
+  canvas.setAttribute("aria-label", `A hanging mobile${yours.d.to ? ` for ${yours.d.to}` : ""}. Press Enter to cut something off.`); $("facts").textContent = `${report.wide} cm wide and ${report.tall} cm tall, made of ${report.pieces} pieces.`;
+  if (key !== null) for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); document.title = phase === "gift" ? hello(yours.d) : "danglewise: hang up a name that balances itself"; news(""); words(); if (phase !== "make") makeLink();
+}
+// What the page says, and which buttons are there.
+function words() {
+  const p = yours?.phase, d = yours?.d, B = document.body.classList; B.toggle("solo", !!yours && !B.contains("open")); B.toggle("yours", !!yours); B.toggle("making", p === "make"); B.toggle("alone", /^(make|gift|blown)$/.test(p)); B.toggle("ready", p === "done"); B.toggle("gift", /^(gift|blown)$/.test(p)); B.toggle("warm", d?.wall === "#e0683c"); B.toggle("landing", p === "gift" && scene?.high > 0.12);
+  $("whole").hidden = !yours || /^(make|gift|blown)$/.test(p) || B.contains("open"); $("go").textContent = p === "blown" ? "Again" : "Blow on it"; $("go").hidden = p === "done" || p === "make"; $("edit").hidden = $("sheet").hidden = p !== "done"; $("mine").hidden = p === "gift";
+  $("mine").textContent = p === "done" ? "Send it" : p === "blown" ? "Make one back" : p === "make" ? (bench.last ? "Done" : "Next") : "Make one"; $("mic").hidden = !canBlow || !/^(sample|gift|blown)$/.test(p) || p !== "gift" && innerWidth < 350;
+  if (p === "sample") say("Hang up somebody's name.", "Add things they love, and send it to them."); if (p === "done") say(d.to ? `Ready for ${d.to}.` : "Ready to send.", "Send it, or print it and hang it up for real."); if (p === "gift") say(hello(d), canBlow ? "Tap Blow on it. Or tap the microphone and really blow!" : "Blow on it."); if (p === "blown") say(d.note || (d.to ? `For ${d.to}.` : "It's all yours."), d.by);
+}
+$("mine").onclick = () => {
+  if (film) return; wake(); const p = yours?.phase;
+  if (p === "make") { if (!bench.next()) { const d = bench.done(), text = JSON.stringify({ hung: d }); kept.keep({ name: d.to || "Yours", text }); showMine("mine0"); showYours(d, "done", "mine0"); level(); for (const o of scene.items) { o.turn = Math.sin(o.turn) * 0.3; o.spin = 0; } // it faces you when it is ready
+    } return; }
+  if (p === "done") { sendYours(); return; }
+  history.replaceState(null, "", location.pathname + location.search); document.body.classList.remove("open"); scrollTo({ top: 0 }); bench.start(p === "blown" ? { to: yours.d.by, by: yours.d.to, things: ["heart", "star"] } : null);
+};
+$("edit").onclick = () => { if (!film && yours) bench.start(yours.d); }; $("sheet").onclick = () => $("print").click();
+$("whole").onclick = () => { document.body.classList.add("open"); words(); if (innerWidth <= 820) $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); };
+function sendYours() {
+  const b = $("mine"), done = (t) => { b.textContent = t; if (t === "Copied" && yours?.phase === "done") say("Link copied.", `Now paste it in a chat${yours.d.to ? ` with ${yours.d.to}` : ""}.`); clearTimeout(sendYours.timer); sendYours.timer = setTimeout(() => { if (yours?.phase === "done") b.textContent = "Send it"; }, 3000); };
+  if (link) send({ title: hello(yours.d), url: link, copied: "Copied", say: done }); else send({ title: hello(yours.d), text: JSON.stringify(current), copied: "Copied", say: done });
+}
+// Blowing on the phone itself. Only how loud it is counts, and nothing is recorded or sent.
+const canBlow = !!navigator.mediaDevices?.getUserMedia && isSecureContext; let ear = null;
+$("mic").onclick = async () => {
+  if (ear) { ear.stop(); return; } wake(); let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } catch { toast("The microphone stays off. Tap Blow on it instead."); return; }
+  const c = new AudioContext(), a = c.createAnalyser(), low = c.createBiquadFilter(), data = new Float32Array(1024); a.fftSize = 1024; low.type = "lowpass"; low.frequency.value = 400; c.createMediaStreamSource(stream).connect(low).connect(a); c.resume?.(); let quiet = 0, calmest = 0.02;
+  const t = setInterval(() => { a.getFloatTimeDomainData(data); const loud = Math.sqrt(data.reduce((s, v) => s + v * v, 0) / data.length); if (loud > Math.max(0.05, calmest * 3)) { quiet = 0; if (scene && !film) scene.blow(Math.min(0.3, loud * 0.8) * (calm ? 0.4 : 1), 1); if (yours?.phase === "gift") { yours.phase = "blown"; words(); } } else { calmest += (loud - calmest) * 0.05; if ((quiet += 0.06) > 25) ear?.stop(); } }, 60);
+  ear = { stop() { clearInterval(t); stream.getTracks().forEach((k) => k.stop()); c.close(); ear = null; $("mic").setAttribute("aria-pressed", "false"); $("mic").setAttribute("aria-label", "Blow into the microphone"); } }; $("mic").setAttribute("aria-pressed", "true"); $("mic").setAttribute("aria-label", "Turn the microphone off"); if (yours?.phase === "gift") say(hello(yours.d), "I'm listening. Blow!"); else if (!yours) toast("Now blow on your screen.");
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden) ear?.stop(); });
 const given = $("mobile-recipe"); // set when an AI agent saved this page with a mobile inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && (await open(given.textContent, { shared: true })))) await open(r, { key }); if (location.hash.startsWith("#mobile=")) brokenLink(); }
-$("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); document.body.classList.add("there");
+if (!(await fromLink())) { if (!(given && (await open(given.textContent, { shared: true })))) { if (kept.away) { const [key, r] = Object.entries(EXAMPLES)[0]; await open(r, { key }); } else showYours(SAMPLE, "sample", "name"); } if (/^#(mobile|hung)=/.test(location.hash)) brokenLink(); }
+document.body.classList.add("there");
 requestAnimationFrame(tick);
-window.danglewise = { get scene() { return scene; }, get view() { return view; }, sheets };
+window.danglewise = { get yours() { return yours; }, get scene() { return scene; }, get view() { return view; }, sheets };

@@ -4,7 +4,7 @@ import { cutline, outlines, weigh } from "./shapes.js";
 const EDGE = 0.12, GAP = 0.6; // the white edge around a figure, and the smallest distance between two turning things, in cm
 const HOLE = 0.4; // from the edge of an arm to the middle of a hole
 
-function figure(f) {
+export function figure(f) {
   const raw = f.parts.map((p) => ({ part: p, polys: outlines(p) })), all = raw.flatMap((r) => r.polys.flat()), x0 = Math.min(...all.map((q) => q[0])), x1 = Math.max(...all.map((q) => q[0])), y0 = Math.min(...all.map((q) => q[1])), y1 = Math.max(...all.map((q) => q[1])), k = (f.size - 2 * EDGE) / Math.max(x1 - x0, y1 - y0, 0.01);
   const art = raw.map((r) => ({ color: r.part.color, text: r.part.shape === "text", polys: r.polys.map((l) => l.map(([x, y]) => [(x - x0) * k, (y - y0) * k])) })), loops = cutline(art.flatMap((a) => a.polys), EDGE), bits = loops.filter((l) => l.area > 0.03);
   const w = weigh(bits.slice(0, 1).map((l) => l.loop)), out = bits[0].loop; // small windows inside a figure stay closed, because nobody wants to cut them
@@ -33,6 +33,8 @@ function build(node, figures, ids, level) {
 function lengths(kids, a) {
   const least = kids.map((k) => Math.max(k.thread, k.y - a.low + 1 - Math.min(0, ...k.node.rings.map((g) => g.z0)))), sweep = (k, t) => [{ z0: k.y * -1, z1: t - k.y, r: 0.05 }, ...k.node.rings.map((g) => ({ z0: t - k.y + g.z0, z1: t - k.y + g.z1, r: g.r }))];
   const bump = (i, ti, j, tj) => { const d = Math.abs(kids[i].x - kids[j].x), A = sweep(kids[i], ti), B = sweep(kids[j], tj); return A.some((p) => B.some((q) => p.r + q.r + GAP > d && p.z0 < q.z1 + GAP && q.z0 < p.z1 + GAP)); };
+  // Often nothing touches at the shortest lengths, and nothing can be better than that.
+  if (!kids.some((_, i) => kids.some((_, j) => j < i && bump(i, least[i], j, least[j])))) { kids.forEach((k, i) => { k.thread = Math.round(least[i] * 2) / 2; k.bumps = false; }); return; }
   const orders = (l) => (l.length < 2 ? [l] : l.flatMap((v, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map((o) => [v, ...o]))); let best = null;
   for (const order of orders(kids.map((_, i) => i))) { const t = []; let ok = true; for (const [n, i] of order.entries()) { let v = least[i]; while (v < 120 && order.slice(0, n).some((j) => bump(i, v, j, t[j]))) v += 0.5; if (v >= 120) { ok = false; break; } t[i] = v; } if (!ok) continue; const cost = Math.max(...kids.map((k, i) => t[i] - k.y + k.node.deep)) + t.reduce((p, q) => p + q, 0) * 0.01; if (!best || cost < best.cost) best = { t, cost }; }
   kids.forEach((k, i) => { k.thread = Math.round((best ? best.t[i] : least[i]) * 2) / 2; k.bumps = !best; });

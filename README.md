@@ -1,6 +1,6 @@
 # danglewise
 
-**Ask any AI for a hanging mobile. This works out how it balances, and prints it.**
+**Hang up somebody's name with a whale, a moon and a cake. It always hangs level. Send it to them, or print it and hang it up for real.**
 
 **[Open danglewise](https://ravistakumar.github.io/danglewise/)** on your phone or computer. Nothing to install, no account.
 
@@ -8,14 +8,24 @@
 
 <sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/cats.json).</sub>
 
-Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. Your AI only has to think up something lovely.
+Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. You only have to think up something lovely.
 
 A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen. The office, in orbit around the coffee.
 
-## Make one
+## Make one for somebody
+
+1. [Open danglewise](https://ravistakumar.github.io/danglewise/) and press **Make one**. Type their name: every letter hangs on its own thread.
+2. Tap a whale, a rocket or any of the 18 things to hang it up. Tap it on the mobile to cut it off. Everything tips over, and then finds its new balance.
+3. Write a message, pick the colors, and press **Send it**. The link holds the whole mobile, and nothing is stored anywhere else.
+
+Your friend sees it come down from the ceiling. When they blow on it, your message appears. They can tap the button, or tap the microphone and really blow: the page only listens to how loud it is, and nothing is recorded or sent.
+
+**Print it** gives the same mobile on paper, with every hole in the right place.
+
+## Ask your AI for any other one
 
 1. [Open danglewise](https://ravistakumar.github.io/danglewise/).
-2. Say what should hang there and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+2. On a computer, press **Or ask an AI for one**. On a phone, scroll down. Say what should hang there and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
 3. Come back and press **Paste the answer**. Press **Blow on it**. Tap a figure to cut it off, and watch the mobile tip.
 4. Press **Print it** and use card. Cut out the pieces, glue them and tie them together. The first page shows how.
 
