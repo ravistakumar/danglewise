@@ -1,22 +1,19 @@
 # danglewise
 
-**Hang up somebody's name with a whale, a moon and a cake. It always hangs level. Send it to them, or print it and hang it up for real.**
+**Hang up somebody's name with a whale, a moon and a cake. It works out the balance for you. Send it to them, or print it and hang it up for real.**
 
 **[Open danglewise](https://ravistakumar.github.io/danglewise/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into danglewise, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a hanging mobile with four cats and a fish hangs level, and tips over when one cat is cut off. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A mobile with the name Oscar, a moon, a star, a dog and a rocket hangs still, then turns in the air, and a message appears: Fly high, little captain, Grandpa. Then someone presses Make one, types Oscar, and hangs up a whale, a dog and a rocket. They tap the whale to cut it off: everything tips over and finds its balance again. They write the message, pick a color and press Send it. A friend opens the link, the mobile comes down from the ceiling, and when they press Blow on it they can read the message. Then someone asks an AI for four cats and one fish, copies its answer and pastes it back, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>26 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/cats.json).</sub>
-
-Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. You only have to think up something lovely.
-
-A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen. The office, in orbit around the coffee.
+<sub>66 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/cats.json).</sub>
 
 ## Make one for somebody
 
 1. [Open danglewise](https://ravistakumar.github.io/danglewise/) and press **Make one**. Type their name: every letter hangs on its own thread.
 2. Tap a whale, a rocket or any of the 18 things to hang it up. Tap it on the mobile to cut it off. Everything tips over, and then finds its new balance.
-3. Write a message, pick the colors, and press **Send it**. The link holds the whole mobile, and nothing is stored anywhere else.
+3. Write a message, pick the colors and press **Done**.
+4. Press **Send it**. On a phone, pick who gets it. On a computer the link is copied, so paste it into a message. The link holds the whole mobile. Your own copy stays in your browser.
 
 Your friend sees it come down from the ceiling. When they blow on it, your message appears. They can tap the button, or tap the microphone and really blow: the page only listens to how loud it is, and nothing is recorded or sent.
 
@@ -34,6 +31,10 @@ The whole app is one file, so you can also keep it: open [`danglewise.html`](dan
 ![A mobile with a whale, a boat, a moon and stars hangs level. The whale is cut off and everything tips over. It is hung back up and turns in the breeze](docs/demo.gif)
 
 ## How it works
+
+Mobiles look simple until you make one. Every thread has to be tied at exactly the right spot, and moving one figure moves all the others. danglewise weighs each piece from its outline, works out every hole and thread length, and prints the pieces with the holes already marked. You only have to think up something lovely.
+
+A baby's name with a sleepy sun. Your dog chasing everything he has ever stolen. The office, in orbit around the coffee.
 
 ```mermaid
 flowchart TD
